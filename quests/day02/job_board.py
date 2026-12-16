@@ -6,6 +6,7 @@ as clean Pydantic models, and turn the bad ones away with a clear reason.
 Run `python quest.py 2` after each TODO.
 """
 from pydantic import BaseModel, HttpUrl, Field, ValidationError, field_validator, model_validator  # noqa: F401
+from typing import Self
 
 
 class JobPosting(BaseModel):
@@ -32,7 +33,7 @@ class JobPosting(BaseModel):
     #   an on-site job (remote is False) must have a location.
     #   If it's missing, raise ValueError("location is required for on-site jobs"). Return self otherwise.
     @model_validator(mode = "after")
-    def job_location(self):
+    def job_location(self) -> Self:
         if not self.remote and self.location is None:
             raise ValueError("location is required for on-site jobs")
         return self
