@@ -1,5 +1,5 @@
 import asyncio
-import time
+import time 
 
 from quests.day03 import fake_web
 from quests.day03.speed_run import fetch_all, fetch_all_limited, fetch_all_safe, fetch_one
