@@ -35,4 +35,12 @@ def call_with_retry(fn: Callable[[], T], attempts: int = 4, base_delay: float = 
     TODO 4.3 · Before each wait, log a warning exactly like:
               log.warning("attempt %d failed: %s; retrying in %.1fs", attempt_number, error, delay)
     """
-    raise NotImplementedError
+    for attempt in range(1, attempts + 1):
+        try:
+            return fn()
+        except TransientError as e:
+            if attempt == attempts:
+                raise
+            delay = base_delay * (2**(attempt-1))
+            log.warning("attempt %d failed: %s; retrying in %.1fs", attempt, e, delay)
+            sleep(delay)
