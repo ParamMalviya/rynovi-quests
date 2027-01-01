@@ -8,7 +8,7 @@ The rules (this is the spec your tests should check):
   - shipping(): free (0) when the discounted subtotal is 500 or more, otherwise 40.
   - total(): discounted subtotal + shipping, rounded to 2 decimals.
 """
-
+ 
 
 class Cart:
     def __init__(self) -> None:
